@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 
 
 def extract_video_id(url_or_id: str) -> str:
@@ -13,3 +14,9 @@ def extract_video_id(url_or_id: str) -> str:
         if match:
             return match.group(1)
     return url_or_id
+
+
+def get_downloads_path() -> str:
+    """Get the user's Downloads folder path."""
+
+    return str(Path.home() / "Downloads")

@@ -6,6 +6,7 @@
 #     "python-dotenv>=1.1.1",
 #     "requests>=2.32.4",
 #     "youtube-transcript-api>=1.2.2",
+#     "yt-dlp>=2025.10.22"
 # ]
 # ///
 
@@ -18,7 +19,7 @@ mcp = FastMCP(
     stateless_http=False,
 )
 
-_service = YouTubeTranscriptService(use_proxy=False)
+_service = YouTubeTranscriptService()
 
 
 @mcp.tool()
@@ -28,6 +29,18 @@ def get_transcript(
     """Get transcript as plain text."""
     try:
         return _service.get_transcript_text(video_url_or_id)
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+
+@mcp.tool()
+def download_mp3_from_youtube(
+    video_url: str,
+) -> str:
+    """Download MP3 from YouTube and return the file path."""
+    try:
+        file_path = _service.download_mp3(video_url)
+        return file_path
     except Exception as e:
         return f"Error: {str(e)}"
 
